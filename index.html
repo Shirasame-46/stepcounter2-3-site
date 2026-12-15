@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="StepCounter2-3 は、iOS端末のモーションセンサーで歩行テンポ（SPM）を計測し、ユーザー自身のGoogle Driveに保存された音楽ファイルの中から現在の歩行テンポに合った楽曲を自動選曲・再生する個人向けミュージックプレイヤーアプリです。本ページはアプリケーション概要とプライバシーポリシーを掲載しています。"
+    />
+    <link rel="icon" href="data:," />
+    <title>StepCounter2-3 — アプリケーション概要とプライバシーポリシー</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f7f9fb;
+        --surface: #ffffff;
+        --ink: #17242e;
+        --ink-soft: #43545f;
+        --ink-faint: #6b7c88;
+        --line: #dde5eb;
+        --accent: #0b6e99;
+        --accent-deep: #084e6e;
+        --accent-soft: #e6f2f8;
+        --teal: #0e7c6b;
+        --teal-soft: #e4f3ef;
+        --code-bg: #10222e;
+        --code-ink: #d7ecf7;
+        --radius: 16px;
+        --max: 880px;
+      }
+
+      * { box-sizing: border-box; }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN",
+          "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
+        font-size: 16px;
+        line-height: 1.85;
+        -webkit-text-size-adjust: 100%;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+
+      a { color: var(--accent); }
+      a:hover { color: var(--accent-deep); }
+      a:focus-visible {
+        outline: 3px solid rgba(11, 110, 153, 0.45);
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.92em;
+        background: var(--accent-soft);
+        color: var(--accent-deep);
+        padding: 0.08em 0.38em;
+        border-radius: 6px;
+        overflow-wrap: anywhere;
+      }
+
+      /* ---------- Header ---------- */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(255, 255, 255, 0.94);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(8px);
+      }
+      .header-inner {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 20px;
+        flex-wrap: wrap;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 52px;
+        font-weight: 700;
+        font-size: 1.02rem;
+        letter-spacing: 0.01em;
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .brand-mark {
+        flex: none;
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        background: var(--accent);
+        display: grid;
+        place-items: center;
+      }
+      .site-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px 4px;
+      }
+      .site-nav a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 6px 10px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--ink-soft);
+        text-decoration: none;
+        border-radius: 8px;
+      }
+      .site-nav a:hover { color: var(--accent-deep); background: var(--accent-soft); }
+
+      /* ---------- Layout ---------- */
+      main {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 0 20px 72px;
+      }
+      section, #contact { scroll-margin-top: 84px; }
+
+      .eyebrow {
+        margin: 0 0 10px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: var(--accent);
+        text-transform: uppercase;
+      }
+      h1 {
+        margin: 0 0 14px;
+        font-size: clamp(1.9rem, 5.2vw, 2.7rem);
+        line-height: 1.3;
+        letter-spacing: 0.01em;
+      }
+      h2 {
+        margin: 0 0 16px;
+        font-size: clamp(1.35rem, 3.6vw, 1.7rem);
+        line-height: 1.45;
+      }
+      h3 {
+        margin: 0 0 8px;
+        font-size: 1.05rem;
+        line-height: 1.55;
+      }
+      p { margin: 0 0 16px; }
+      .lead { font-size: 1.06rem; color: var(--ink-soft); }
+      .muted { color: var(--ink-faint); font-size: 0.92rem; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 56px 0 8px; }
+      .hero .app-name {
+        margin: 0 0 6px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        color: var(--teal);
+      }
+      .meta-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 22px 0 30px;
+        padding: 0;
+        list-style: none;
+      }
+      .meta-chips li {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--accent-deep);
+        background: var(--accent-soft);
+        border: 1px solid #cfe4f0;
+        border-radius: 999px;
+        padding: 4px 14px;
+        line-height: 1.6;
+      }
+
+      /* Tempo diagram */
+      .tempo-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 26px 26px 20px;
+        margin: 0 0 8px;
+      }
+      .tempo-card figure { margin: 0; }
+      .tempo-card svg { display: block; width: 100%; height: auto; }
+      .tempo-card figcaption {
+        margin-top: 14px;
+        font-size: 0.88rem;
+        color: var(--ink-faint);
+        text-align: center;
+      }
+
+      /* ---------- Content blocks ---------- */
+      .block { padding: 44px 0 4px; }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin: 24px 0 8px;
+        padding: 0;
+        list-style: none;
+        counter-reset: step;
+      }
+      .steps li {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 22px 20px 18px;
+      }
+      .steps .step-no {
+        display: inline-grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        margin-bottom: 12px;
+        border-radius: 50%;
+        background: var(--teal-soft);
+        color: var(--teal);
+        font-weight: 700;
+        font-size: 0.92rem;
+      }
+      .steps p { margin: 0; font-size: 0.94rem; color: var(--ink-soft); }
+
+      .feature-list {
+        margin: 20px 0 8px;
+        padding: 0;
+        list-style: none;
+        border-top: 1px solid var(--line);
+      }
+      .feature-list li {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 6px 28px;
+        padding: 20px 2px;
+        border-bottom: 1px solid var(--line);
+      }
+      .feature-list h3 { margin: 0; }
+      .feature-list p { margin: 0; color: var(--ink-soft); font-size: 0.96rem; }
+
+      .drive-note {
+        margin-top: 28px;
+        background: var(--accent-soft);
+        border: 1px solid #cfe4f0;
+        border-radius: var(--radius);
+        padding: 22px 24px 8px;
+      }
+      .drive-note p { color: var(--ink-soft); font-size: 0.96rem; }
+
+      /* ---------- Privacy policy ---------- */
+      .policy-divider {
+        margin: 64px 0 0;
+        border: none;
+        border-top: 3px solid var(--ink);
+      }
+      .policy { padding-top: 48px; }
+      .policy-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 28px;
+        margin: 0 0 28px;
+        padding: 16px 20px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        font-size: 0.94rem;
+      }
+      .policy-meta dt { font-weight: 700; color: var(--ink-faint); font-size: 0.82rem; letter-spacing: 0.06em; }
+      .policy-meta dd { margin: 0; font-weight: 600; }
+      .policy-meta div { min-width: 180px; }
+
+      .policy h3 {
+        margin: 38px 0 10px;
+        padding-top: 26px;
+        border-top: 1px solid var(--line);
+        font-size: 1.12rem;
+      }
+      .policy h3 .no { color: var(--accent); margin-right: 10px; }
+      .policy p, .policy li { color: var(--ink-soft); }
+      .policy ul { margin: 0 0 16px; padding-left: 1.4em; }
+      .policy li { margin-bottom: 6px; }
+      .policy strong { color: var(--ink); }
+
+      .scope-box {
+        background: var(--code-bg);
+        border-radius: 12px;
+        padding: 18px 20px;
+        margin: 0 0 18px;
+        overflow-wrap: anywhere;
+      }
+      .scope-box .scope-label {
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        color: #8fb8cc;
+        margin-bottom: 6px;
+      }
+      .scope-box code {
+        background: none;
+        padding: 0;
+        color: var(--code-ink);
+        font-size: 0.95rem;
+      }
+
+      .limited-use {
+        background: var(--teal-soft);
+        border: 1px solid #c4e2da;
+        border-radius: var(--radius);
+        padding: 22px 24px 8px;
+        margin: 0 0 18px;
+      }
+      .limited-use p { color: var(--ink); }
+      .limited-use .en { font-size: 0.98rem; }
+
+      .contact-box {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 22px 24px 8px;
+        margin-top: 4px;
+      }
+      /* ---------- Footer ---------- */
+      .site-footer {
+        border-top: 1px solid var(--line);
+        background: var(--surface);
+      }
+      .footer-inner {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 28px 20px calc(28px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 28px;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.9rem;
+        color: var(--ink-faint);
+      }
+      .footer-inner nav { display: flex; flex-wrap: wrap; gap: 2px 6px; }
+      .footer-inner nav a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+        padding: 4px 8px;
+        color: var(--ink-soft);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .footer-inner nav a:hover { color: var(--accent-deep); }
+
+      @media (max-width: 680px) {
+        .site-header { position: static; }
+        .hero { padding-top: 38px; }
+        .steps { grid-template-columns: 1fr; }
+        .feature-list li { grid-template-columns: 1fr; }
+        .tempo-card { padding: 20px 16px 14px; }
+        .header-inner { padding: 4px 16px; }
+        main { padding: 0 16px 56px; }
+        section { scroll-margin-top: 20px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#overview" aria-label="StepCounter2-3 トップへ">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 17.5c2.4 0 3.6-1.7 3.6-3.9 0-1.5.8-2.4 2.1-2.4 1.8 0 2 1.7 3.4 1.7 1.2 0 1.9-1 2.4-2.2.4-1 1-1.7 2-1.7H20" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="5" cy="6" r="2" fill="#fff"/>
+              <circle cx="19" cy="18" r="2" fill="#fff"/>
+            </svg>
+          </span>
+          StepCounter2-3
+        </a>
+        <nav class="site-nav" aria-label="ページ内ナビゲーション">
+          <a href="#overview">アプリ概要</a>
+          <a href="#features">主な機能</a>
+          <a href="#privacy">プライバシーポリシー</a>
+          <a href="#contact">お問い合わせ</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- ===================== アプリケーション概要 (Homepage) ===================== -->
+      <section class="hero" id="overview" aria-labelledby="overview-title">
+        <p class="eyebrow">アプリケーション概要 / Homepage</p>
+        <p class="app-name">STEPCOUNTER2-3</p>
+        <h1 id="overview-title">歩くテンポに、<br />音楽がついてくる。</h1>
+        <p class="lead">
+          StepCounter2-3 は、iOS端末のモーションセンサー（CoreMotion
+          <code>CMPedometer</code>）でリアルタイムの歩行ケイデンス（SPM：1分あたりの歩数）を計測し、ユーザー自身の
+          Google Drive に保存されている音楽ファイルとローカルの楽曲カタログCSVを照合して、現在の歩行テンポに合った楽曲を自動選曲・シームレス再生する、個人向けミュージックプレイヤーアプリです。
+        </p>
+        <ul class="meta-chips" aria-label="アプリ情報">
+          <li>プラットフォーム：iOS（SwiftUI）</li>
+          <li>歩行計測：CoreMotion CMPedometer</li>
+          <li>Google Drive API v3（読み取り専用）</li>
+        </ul>
+
+        <div class="tempo-card">
+          <figure>
+            <svg viewBox="0 0 760 210" role="img" aria-label="歩行テンポ128 SPMに、テンポ128 BPMの楽曲が自動で選曲される仕組みの図">
+              <!-- footstep rhythm -->
+              <g fill="#0e7c6b">
+                <ellipse cx="70" cy="128" rx="15" ry="24" transform="rotate(-14 70 128)"/>
+                <ellipse cx="140" cy="86" rx="15" ry="24" transform="rotate(14 140 86)"/>
+                <ellipse cx="210" cy="128" rx="15" ry="24" transform="rotate(-14 210 128)"/>
+                <ellipse cx="280" cy="86" rx="15" ry="24" transform="rotate(14 280 86)"/>
+              </g>
+              <g fill="#0e7c6b" opacity="0.45">
+                <circle cx="105" cy="150" r="4"/><circle cx="175" cy="108" r="4"/>
+                <circle cx="245" cy="150" r="4"/><circle cx="315" cy="108" r="4"/>
+              </g>
+              <text x="175" y="192" text-anchor="middle" font-size="21" font-weight="700" fill="#17242e">128 SPM</text>
+              <text x="175" y="34" text-anchor="middle" font-size="14" font-weight="600" fill="#6b7c88">歩行ケイデンス（例）</text>
+
+              <!-- match arrow -->
+              <g stroke="#0b6e99" stroke-width="3" fill="none" stroke-linecap="round">
+                <path d="M352 105 H420"/>
+                <path d="M408 92 L422 105 L408 118"/>
+              </g>
+              <text x="386" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#0b6e99">照合</text>
+
+              <!-- music -->
+              <g>
+                <rect x="452" y="42" width="256" height="126" rx="16" fill="#e6f2f8"/>
+                <g fill="#0b6e99">
+                  <rect x="482" y="96" width="10" height="42" rx="5"/>
+                  <rect x="504" y="78" width="10" height="60" rx="5"/>
+                  <rect x="526" y="62" width="10" height="76" rx="5"/>
+                  <rect x="548" y="84" width="10" height="54" rx="5"/>
+                  <rect x="570" y="70" width="10" height="68" rx="5"/>
+                </g>
+                <text x="648" y="98" text-anchor="middle" font-size="21" font-weight="700" fill="#17242e">128 BPM</text>
+                <text x="648" y="124" text-anchor="middle" font-size="13" font-weight="600" fill="#6b7c88">選曲された楽曲</text>
+              </g>
+              <text x="580" y="192" text-anchor="middle" font-size="14" font-weight="600" fill="#6b7c88">Google Drive の音楽ファイルから自動選曲</text>
+            </svg>
+            <figcaption>歩行テンポ（SPM）と楽曲テンポ（BPM）を照合し、歩調に合う曲を選び続けます。</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="how-title">
+        <h2 id="how-title">仕組み</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-no" aria-hidden="true">1</span>
+            <h3>歩行テンポを計測</h3>
+            <p>iOS端末のモーションセンサー（CoreMotion <code>CMPedometer</code>）が、歩行ケイデンス（SPM）をリアルタイムに計測します。</p>
+          </li>
+          <li>
+            <span class="step-no" aria-hidden="true">2</span>
+            <h3>楽曲と照合</h3>
+            <p>ユーザー自身の Google Drive に保存された音楽ファイルと、端末内の楽曲カタログCSVを照合し、現在の SPM に合う BPM の楽曲を探します。</p>
+          </li>
+          <li>
+            <span class="step-no" aria-hidden="true">3</span>
+            <h3>シームレスに再生</h3>
+            <p>選ばれた楽曲を再生します。歩行テンポが変われば、次の曲も自動で切り替わります。</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="block" id="features" aria-labelledby="features-title">
+        <h2 id="features-title">主な機能</h2>
+        <ul class="feature-list">
+          <li>
+            <h3>リアルタイム歩行テンポ計測と自動選曲</h3>
+            <p>歩行ケイデンス（SPM）をリアルタイムに計測し、テンポの変化（±5 SPM）に応じて楽曲を自動で選び直します。歩く速さが変わっても、音楽が歩調に追従します。</p>
+          </li>
+          <li>
+            <h3>楽曲BPMと歩行テンポのマッチング再生</h3>
+            <p>楽曲カタログCSVに記録された各曲の BPM と現在の SPM を照合し、歩行テンポに合った楽曲を再生します。</p>
+          </li>
+          <li>
+            <h3>無音時間ゼロのシームレス曲切り替え</h3>
+            <p>次の楽曲を一時キャッシュに先読みしておくことで、曲の切り替え時に無音時間が発生しないシームレスな再生を実現します。</p>
+          </li>
+        </ul>
+
+        <div class="drive-note">
+          <h3>Google Drive の利用について</h3>
+          <p>
+            本アプリは、ユーザー自身の Google Drive に保存されている音楽ファイルを再生するために、Google Drive API v3 の
+            <strong>読み取り専用スコープのみ</strong>を使用します。ファイルの編集・削除・共有・外部公開は一切行いません。
+            データの取り扱いの詳細は、下記の<a href="#privacy">プライバシーポリシー</a>をご覧ください。
+          </p>
+        </div>
+      </section>
+
+      <!-- ===================== プライバシーポリシー (Privacy Policy) ===================== -->
+      <hr class="policy-divider" />
+
+      <section class="policy" id="privacy" aria-labelledby="privacy-title">
+        <p class="eyebrow">プライバシーポリシー / Privacy Policy</p>
+        <h2 id="privacy-title">StepCounter2-3 プライバシーポリシー</h2>
+
+        <dl class="policy-meta">
+          <div>
+            <dt>対象アプリ</dt>
+            <dd>StepCounter2-3（iOS）</dd>
+          </div>
+          <div>
+            <dt>最終更新日</dt>
+            <dd><time datetime="2026-12-15">2026年12月15日</time></dd>
+          </div>
+        </dl>
+
+        <p>
+          本プライバシーポリシーは、iOSアプリ「StepCounter2-3」（以下「本アプリ」）における、Google API を通じて取得するユーザーデータの取り扱いについて定めるものです。
+          本アプリは、Google API Services User Data Policy に準拠してユーザーデータを取り扱います。
+        </p>
+
+        <h3><span class="no">1.</span>利用する Google API とスコープ</h3>
+        <p>
+          本アプリが利用する Google API は <strong>Google Drive API v3</strong> のみであり、要求する OAuth スコープは以下の
+          <strong>読み取り専用スコープのみ</strong>です。
+        </p>
+        <div class="scope-box">
+          <span class="scope-label">OAUTH SCOPE（読み取り専用）</span>
+          <code>https://www.googleapis.com/auth/drive.readonly</code>
+        </div>
+        <p>本アプリが Google Drive に対して行う操作は、次の2つに限られます。</p>
+        <ul>
+          <li>ユーザー自身の Google Drive 内にある音声ファイルの一覧（ファイル名等のメタデータ）の取得</li>
+          <li>再生に必要な音声データのダウンロード</li>
+        </ul>
+        <p>
+          本アプリは、Google Drive 内のファイルを<strong>編集・削除・共有・外部公開することは一切ありません</strong>。
+          また、上記以外の Google API やスコープ（Gmail、Google カレンダー等）を利用することはありません。
+        </p>
+
+        <h3><span class="no">2.</span>データの保存場所とライフサイクル</h3>
+        <ul>
+          <li>
+            Google Drive から取得した音声ファイルおよびメタデータは、再生処理のために<strong>ユーザー自身の iOS 端末内のローカルストレージ</strong>（アプリ内キャッシュおよび一時ディレクトリ
+            <code>tmp</code>、<strong>最大5曲分</strong>）にのみ保存されます。
+          </li>
+          <li>
+            保存されるのは、再生中および次に再生する楽曲の先読みに必要な一時キャッシュであり、不要になったデータは上書きまたは削除されます。
+          </li>
+          <li>
+            音声データ、個人情報、アクセス履歴を、<strong>開発者や第三者の外部サーバーへ送信または収集することは一切ありません</strong>。
+            本アプリには、ユーザーデータを収集する開発者側のサーバーは存在しません。
+          </li>
+        </ul>
+
+        <h3><span class="no">3.</span>データの利用目的と第三者提供の禁止</h3>
+        <ul>
+          <li>
+            Google Drive から取得したデータは、<strong>本アプリ内での楽曲照合および音楽再生機能の提供のみ</strong>に利用します。
+          </li>
+          <li>
+            取得したデータを、<strong>広告配信、マーケティング、データ販売、第三者への提供、AI モデルの学習</strong>のいずれにも一切使用しません。
+          </li>
+          <li>
+            人がユーザーデータを閲覧することはありません。データの処理はすべてユーザー自身の端末内で行われます。
+          </li>
+        </ul>
+
+        <h3><span class="no">4.</span>Limited Use 要件への準拠</h3>
+        <div class="limited-use">
+          <p class="en" lang="en">
+            StepCounter2-3&rsquo;s use and transfer to any other app of information received from Google APIs will adhere to the
+            <strong>Google API Services User Data Policy</strong>, including the <strong>Limited Use</strong> requirements.
+          </p>
+          <p>
+            （日本語訳）StepCounter2-3 が Google API から受け取った情報の利用および他のアプリへの転送は、Limited Use（限定的利用）要件を含む
+            Google API Services User Data Policy に準拠します。
+          </p>
+        </div>
+
+        <h3><span class="no">5.</span>アクセス権限の取り消しとデータの削除</h3>
+        <p>
+          ユーザーは、Google アカウントの権限設定から、本アプリへの Google Drive へのアクセス許可をいつでも取り消すことができます。
+          また、本アプリを端末から削除すると、端末内に保存された一時キャッシュ等のデータもすべて削除されます。
+          開発者側のサーバーにはユーザーデータが保存されていないため、削除を依頼する必要のあるデータは存在しません。
+        </p>
+
+        <h3><span class="no">6.</span>本ポリシーの変更</h3>
+        <p>
+          本プライバシーポリシーを変更する場合は、本ページに改定後の内容と最終更新日を掲載します。
+          データの利用目的やスコープに重要な変更がある場合は、変更後の内容を本ページでお知らせします。
+        </p>
+
+        <h3 id="contact"><span class="no">7.</span>お問い合わせ</h3>
+        <div class="contact-box">
+          <p>
+            本アプリおよび本プライバシーポリシーに関するお問い合わせは、以下のメールアドレスまでご連絡ください。
+          </p>
+          <p>
+            お問い合わせ先メールアドレス：<a href="mailto:o3ka0325@gmail.com">o3ka0325@gmail.com</a>
+          </p>
+          <p class="muted">最終更新日：<time datetime="2026-12-15">2026年12月15日</time></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>StepCounter2-3（iOS）</span>
+        <nav aria-label="フッターナビゲーション">
+          <a href="#overview">アプリケーション概要</a>
+          <a href="#features">主な機能</a>
+          <a href="#privacy">プライバシーポリシー</a>
+          <a href="#contact">お問い合わせ</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
